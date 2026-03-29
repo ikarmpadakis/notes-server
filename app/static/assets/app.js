@@ -74,6 +74,12 @@ function initDocument() {
       nameAttr: 'data-share-note-lucide'
     });
   });
+
+  /*
+   * Ensure TeX gets rendered when note HTML is injected after page load
+   * (e.g. encrypted notes) and when MathJax script loads asynchronously.
+   */
+  queueMathTypeset();
 }
 
 function addScript(url, onload) {
@@ -82,4 +88,28 @@ function addScript(url, onload) {
   script.src = url;
   if (onload) script.onload = onload;
   document.head.appendChild(script);
+}
+
+function queueMathTypeset() {
+  const tryTypeset = () => {
+    try {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetPromise();
+        return true;
+      }
+    } catch (e) {
+      // Ignore MathJax errors so note rendering can continue.
+    }
+    return false;
+  };
+
+  if (tryTypeset()) return;
+
+  let attempts = 0;
+  const timer = setInterval(() => {
+    attempts++;
+    if (tryTypeset() || attempts > 120) {
+      clearInterval(timer);
+    }
+  }, 100);
 }
