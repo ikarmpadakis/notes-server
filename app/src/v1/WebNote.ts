@@ -19,7 +19,8 @@ export default class WebNote {
     noteContent: 'TEMPLATE_NOTE_CONTENT',
     scripts: 'TEMPLATE_SCRIPTS',
     assetsWebroot: 'TEMPLATE_ASSETS_WEBROOT',
-    decryptionFunctions: 'TEMPLATE_DECRYPTION_FUNCTIONS'
+    decryptionFunctions: 'TEMPLATE_DECRYPTION_FUNCTIONS',
+    katexCss: 'TEMPLATE_KATEX_CSS'
   }
   private elements: { [key: string]: string } = {
     html: 'TEMPLATE_HTML',
@@ -114,6 +115,22 @@ export default class WebNote {
   enableMathjax (enable = false) {
     if (enable) {
       this.replace(this.placeholders.scripts, `<script async src="${this.app.baseWebUrl}/assets/mathjax@3.2.2_es5_tex-chtml-full.js"></script>`)
+    }
+  }
+
+  enableKatex (enable = false) {
+    if (enable) {
+      const base = this.app.baseWebUrl + '/assets/katex'
+      this.replace(this.placeholders.katexCss,
+        `<link rel="stylesheet" href="${base}/katex.min.css">`)
+      this.replace(this.placeholders.scripts,
+        `<script defer src="${base}/katex.min.js"></script>` +
+        `<script defer src="${base}/auto-render.min.js" ` +
+        `onload="renderMathInElement(document.body,{` +
+        `delimiters:[` +
+        `{left:'$$',right:'$$',display:true},` +
+        `{left:'$',right:'$',display:false}` +
+        `]})"></script>`)
     }
   }
 
