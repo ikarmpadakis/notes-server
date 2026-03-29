@@ -1,6 +1,7 @@
 services:
   notesx-server:
-    image: ghcr.io/note-sx/server:latest
+    build: .
+    image: notesx-server-local
     container_name: notesx-server
     restart: always
     ports:
@@ -8,6 +9,8 @@ services:
     env_file:
       - ".env"
     volumes:
+      - ./overrides/mathjax-fonts:/notesx/app/static/assets/output/chtml/fonts/woff-v2:ro
+      - ./overrides/app.js:/notesx/app/static/assets/app.js:ro
       - ./db:/notesx/db:Z
       - ./userfiles:/notesx/userfiles:Z
     healthcheck:
