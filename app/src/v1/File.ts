@@ -209,6 +209,7 @@ export default class File extends Controller {
     note.setCss(this.getDisplayUrl(await this.getCssFilename(), 'css'))
     note.setWidth(template.width)
     note.enableMathjax(!!template.mathJax)
+    note.enableKatex(!!template.katex)
 
     // Add note contents
     if (template.encrypted === false) {
