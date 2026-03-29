@@ -44,7 +44,7 @@ export default class WebNote {
   }
 
   replace (variable: string, value: string) {
-    this.html = this.html.replace(new RegExp(variable, 'g'), value)
+    this.html = this.html.replace(new RegExp(variable, 'g'), value.replace(/\$/g, '$$$$'))
   }
 
   /**
